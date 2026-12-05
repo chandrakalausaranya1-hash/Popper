@@ -1,0 +1,9 @@
+{
+  "name": "popper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Popper: an AI tutor that criticises instead of answering (Popper/Deutsch learning loop)",
+  "scripts": { "dev": "node dev-server.js" },
+  "engines": { "node": ">=18" }
+}

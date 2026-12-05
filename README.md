@@ -1,46 +1,31 @@
-# Epistemic Match
+# Popper
 
-*A Popperian-inspired educational platform that maps individual understanding through adaptive questioning and connects learners with cognitively compatible human experts.*
+Most AIs agree with you. Popper pops your ideas.
 
-**Team:** MasalaChai  
-**Event:** Vibe Coding Arena II · EuraTechnologies, Lille · December 5–6, 2026  
-**Challenge:** Arena 1 — Education of Tomorrow  
-**Status:** Concept and architecture discussion; working title.
+A critical AI sounding board named after Karl Popper and built on his and David Deutsch's ideas. You bring your own problem (type or speak). Popper first
+finds your baseline (where you start), reframes broad problems, then runs **problem > conjecture > criticism > new problem**
+in the background. Only the creative part is shown: a live tree of thought beside the chat.
 
-## Why it exists
+- `/` : pitch page (6 slides, arrow keys or scroll, English with French subtitles)
+- `/app` : the sounding board. Deep links: `/app#money`, `/app#quantum`. Add `&offline=1` to force the scripted critic.
+- `/classic` : the first prototype (fixed demo problems)
+- `/api/chat` : serverless function. Claude replies in chat and returns tree operations as JSON. Key stays server-side.
 
-Knowing a subject deeply does not necessarily make someone the best person to explain it to a particular learner. Two people may approach the same subject through different conceptual foundations, reasoning patterns and connections.
+Features: model picker (Claude Sonnet / Opus / Haiku), several saved trees (browser storage), public/private switch per tree
+(sharing is stubbed for the MVP), voice input (Chrome, Edge, Safari), EN/FR interface, click a tree node to talk about it.
 
-Epistemic Match aims to bridge this gap. Rather than immediately answering a question or assigning an expert based only on credentials, an AI mediator uses adaptive questioning to map a learner's current understanding and identify a human expert who can build on it.
+If no API key is set, or the API is unreachable, a scripted critic takes over for the two demo conversations
+("make money", "quantum mechanics") with one-tap suggested replies, so the stage demo never breaks.
+The status line under the input says which critic is running.
 
-## How it works
+## Deploy to Vercel
+Import the GitHub repo at https://vercel.com/new, add the environment variable `ANTHROPIC_API_KEY`, click Deploy.
+Optional: `ANTHROPIC_MODEL` (default `claude-sonnet-5-5`).
 
-1. A learner submits a question or topic.
-2. Adaptive diagnostic questions reveal concepts, reasoning, possible misconceptions and gaps.
-3. Responses form an evolving representation of understanding and a provisional knowledge frontier.
-4. The system compares the learner's profile with expert profiles built through comparable questioning.
-5. It recommends experts with compatible conceptual foundations and relevant knowledge beyond that frontier, explaining the match.
-6. With the learner's consent, relevant context is handed to the expert for a human-to-human educational interaction.
+## Run locally
+```
+ANTHROPIC_API_KEY=sk-ant-... node dev-server.js   # http://localhost:3000
+```
 
-Experts can have multiple pathways through a subject. Compatibility is not a fixed learning style, a measure of intelligence or a guarantee of effective teaching.
-
-## Hackathon scope
-
-A candidate MVP demonstrates one domain (for example, quantum mechanics), real adaptive questioning, evolving knowledge representations, functional expert matching and an explainable handover. Synthetic expert profiles may be used if clearly labeled. Architecture, technologies and final MVP scope remain open for team discussion.
-
-## Documentation
-
-- [Project vision](docs/PROJECT_VISION.md)
-- [Philosophical foundation](docs/PHILOSOPHICAL_FOUNDATION.md)
-- [User journey](docs/USER_JOURNEY.md)
-- [System architecture](docs/SYSTEM_ARCHITECTURE.md)
-- [Logical architecture](docs/LOGICAL_ARCHITECTURE.md)
-- [Open questions](docs/OPEN_QUESTIONS.md)
-
-## Development principles
-
-Keep the system modular, use deterministic algorithms when appropriate, minimize unnecessary model calls, document decisions and protect secrets. Treat inferred understanding as provisional, obtain consent for profile sharing, and do not claim scientifically validated matching or educational effectiveness without evidence.
-
-No application framework or implementation has been selected yet.
-
-> Knowledge is not something to be poured into another person. Understanding must be constructed. We connect people who can construct it together.
+## Ship clean
+API key never reaches the browser, model whitelist, input length limits, per-IP rate limit, strict security headers and CSP (`vercel.json`).
