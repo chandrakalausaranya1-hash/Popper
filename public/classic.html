@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Popper · Tutor</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="classic.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html"><img src="logo.svg" alt="" width="30" height="30"> Popper</a>
+    <div class="nav">
+      <span id="mode" class="muted small-note"></span>
+      <div class="lang"><button data-lang="en" class="on">EN</button><button data-lang="fr">FR</button></div>
+      <a class="btn ghost small" href="index.html" data-i18n="pitch">Pitch</a>
+    </div>
+  </header>
+
+  <!-- Step 0: choose a problem -->
+  <section id="pick">
+    <h1 data-i18n="pickTitle">Pick a problem. Guess. Get criticised. Grow.</h1>
+    <p class="muted lead" data-i18n="pickLead">Popper never gives you the answer. You make a guess, it hunts for the weak spot, and that weak spot becomes your next problem.</p>
+    <div class="loop">
+      <span data-i18n="lp1">Problem</span><i>→</i><span data-i18n="lp2">Conjecture</span><i>→</i><span data-i18n="lp3">Criticism</span><i>→</i><span data-i18n="lp4">New problem</span><i>↺</i>
+    </div>
+    <div id="problems" class="grid3"></div>
+    <form id="ownForm" class="own">
+      <input id="ownInput" maxlength="300" data-i18n-ph="ownPh" placeholder="…or bring your own problem (e.g. Why do we dream?)">
+      <button class="btn small" data-i18n="start">Start</button>
+    </form>
+  </section>
+
+  <!-- Workspace -->
+  <section id="work" hidden>
+    <div class="cols">
+      <div class="main">
+        <div class="card problem">
+          <div class="label" data-i18n="problemLbl">Problem</div>
+          <h2 id="problemText"></h2>
+        </div>
+
+        <form id="conjForm" class="card">
+          <div class="label" data-i18n="conjLbl">Your conjecture</div>
+          <p class="muted hint" data-i18n="conjHint">Commit to a guess before you get any help. Bold and wrong beats vague and safe.</p>
+          <div id="chips" class="chips"></div>
+          <textarea id="conj" rows="3" maxlength="1000" required data-i18n-ph="conjPh" placeholder="I think it's because…"></textarea>
+          <div class="row">
+            <button class="btn" id="submitBtn"><span data-i18n="submit">Submit to criticism</span></button>
+            <span class="muted tiny" data-i18n="noAnswer">No answers here. Only better problems.</span>
+          </div>
+        </form>
+
+        <div id="thinking" class="card thinking" hidden><div class="beam"></div><span data-i18n="thinking">Searching for the weak spot…</span></div>
+
+        <div id="crit" class="card crit" hidden>
+          <div class="crit-head"><span class="label" data-i18n="critLbl">Criticism</span><span id="status" class="pill"></span></div>
+          <p id="strength" class="strength"></p>
+          <p id="criticism" class="criticism"></p>
+          <div class="meters">
+            <div><span data-i18n="htv">Hard to vary</span><div class="meter"><b id="mHtv"></b></div></div>
+            <div><span data-i18n="bold">Boldness</span><div class="meter"><b id="mBold"></b></div></div>
+          </div>
+          <div class="test"><span class="label" data-i18n="testLbl">What would prove you wrong?</span><p id="test"></p></div>
+          <div class="next">
+            <span class="label" data-i18n="newLbl">Your new problem</span>
+            <p id="newProblem"></p>
+            <div class="row">
+              <button class="btn" id="takeNew" data-i18n="takeNew">Take on the new problem</button>
+              <button class="btn ghost" id="revise" data-i18n="revise">Revise my conjecture</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card treebox">
+        <div class="tree-head">
+          <span class="label" data-i18n="treeLbl">Your knowledge tree</span>
+          <button class="btn ghost small" id="restart" data-i18n="restart">New problem</button>
+        </div>
+        <div class="stats"><div><b id="sConj">0</b><span data-i18n="sConj">conjectures</span></div><div><b id="sRef">0</b><span data-i18n="sRef">refuted</span></div><div><b id="sSurv">0</b><span data-i18n="sSurv">surviving</span></div></div>
+        <div id="tree" class="tree"></div>
+        <p class="muted tiny quote" data-i18n="quote">"We learn from our mistakes." Karl Popper</p>
+      </aside>
+    </div>
+  </section>
+</div>
+<script src="classic.js" type="module"></script>
+</body>
+</html>

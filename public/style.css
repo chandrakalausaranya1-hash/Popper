@@ -1,0 +1,25 @@
+:root{--bg:#0b1020;--panel:#121a33;--panel2:#18224a;--ink:#eef1ff;--mute:#9aa4c7;--amber:#ffc845;--amber2:#ff9f1c;--red:#ff5d73;--green:#3ddc97;--blue:#6ea8ff;--line:#26315e;--r:16px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:conic-gradient(from 200deg at 8% -10%,transparent 0deg,rgba(255,200,69,.10) 12deg,transparent 28deg);z-index:0}
+a{color:var(--amber)}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.3px;color:var(--ink);text-decoration:none}
+.logo svg{width:30px;height:30px}
+.nav{display:flex;gap:10px;align-items:center}
+.btn{appearance:none;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--amber);color:#1a1300;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .1s,filter .2s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:7px 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.pill.refuted{background:rgba(255,93,115,.15);color:var(--red)}
+.pill.weakened{background:rgba(255,200,69,.15);color:var(--amber)}
+.pill.survives{background:rgba(61,220,151,.15);color:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.lang button{background:none;border:1px solid var(--line);color:var(--mute);padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.lang button:first-child{border-radius:999px 0 0 999px}.lang button:last-child{border-radius:0 999px 999px 0;border-left:0}
+.lang button.on{background:var(--panel2);color:var(--ink)}
+.muted{color:var(--mute)}
+[hidden]{display:none!important}

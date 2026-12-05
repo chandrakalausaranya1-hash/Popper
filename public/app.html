@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Popper · Sounding board</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="index.html"><img src="logo.svg" alt="" width="26" height="26"> Popper</a>
+  <div class="ctrls">
+    <select id="treeSel" title="Your trees" aria-label="Your trees"></select>
+    <button class="btn small" id="newBtn" data-i18n="new">+ New</button>
+    <select id="modelSel" title="AI model" aria-label="AI model">
+      <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+      <option value="claude-opus-5-5">Claude Opus 5.5</option>
+      <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
+    </select>
+    <button class="vis" id="visBtn" title="Who can see this tree"></button>
+    <div class="lang"><button data-lang="en" class="on">EN</button><button data-lang="fr">FR</button></div>
+    <a class="btn ghost small" href="index.html" data-i18n="pitch">Pitch</a>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="chat">
+    <div id="log" class="log">
+      <div id="empty" class="empty">
+        <h1 data-i18n="emptyTitle">What problem are you working on?</h1>
+        <p class="muted" data-i18n="emptyLead">Popper is a sounding board, not an answer machine. Tell it your problem. It finds your starting point, then criticises your ideas, and maps your line of thought as a tree.</p>
+        <div class="examples">
+          <button class="ex" data-ex="I want to make money"><span>💶</span><b data-i18n="ex1">I want to make money</b></button>
+          <button class="ex" data-ex="I want to understand quantum mechanics"><span>⚛️</span><b data-i18n="ex2">I want to understand quantum mechanics</b></button>
+        </div>
+      </div>
+    </div>
+    <div class="composer">
+      <div id="focusChip" class="focus" hidden><span data-i18n="about">About:</span> <b id="focusText"></b> <button id="focusX" aria-label="clear">×</button></div>
+      <div id="sugg" class="sugg"></div>
+      <form id="form" class="inputrow">
+        <button type="button" id="mic" class="iconbtn" title="Speak" aria-label="Speak">🎙</button>
+        <textarea id="input" rows="1" maxlength="1500" data-i18n-ph="ph" placeholder="Type or speak your problem, your guess, or your doubt…"></textarea>
+        <button class="btn" id="send" data-i18n="send">Send</button>
+      </form>
+      <div class="status"><span id="mode"></span></div>
+    </div>
+  </section>
+
+  <aside class="treepane">
+    <div class="treehead">
+      <span class="label" data-i18n="tree">Tree of thought</span>
+      <div class="legend"><i class="lp"></i><span data-i18n="lgP">problem</span><i class="lb"></i><span data-i18n="lgB">baseline</span><i class="lc"></i><span data-i18n="lgC">conjecture</span><i class="lk"></i><span data-i18n="lgK">criticism</span></div>
+    </div>
+    <div class="stats"><div><b id="sP">0</b><span data-i18n="sP">problems</span></div><div><b id="sC">0</b><span data-i18n="sC">conjectures</span></div><div><b id="sR">0</b><span data-i18n="sR">refuted</span></div><div><b id="sS">0</b><span data-i18n="sS">standing</span></div></div>
+    <div id="tree" class="tree"><p class="muted tiny" data-i18n="treeEmpty">Your tree grows here as you talk. Click any node to talk about it.</p></div>
+  </aside>
+</main>
+<script src="app.js" type="module"></script>
+</body>
+</html>
