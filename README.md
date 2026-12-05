@@ -34,6 +34,7 @@ A candidate MVP demonstrates one domain (for example, quantum mechanics), real a
 - [Philosophical foundation](docs/PHILOSOPHICAL_FOUNDATION.md)
 - [User journey](docs/USER_JOURNEY.md)
 - [System architecture](docs/SYSTEM_ARCHITECTURE.md)
+- [Logical architecture](docs/LOGICAL_ARCHITECTURE.md)
 - [Open questions](docs/OPEN_QUESTIONS.md)
 
 ## Development principles
