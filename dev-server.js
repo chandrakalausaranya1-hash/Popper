@@ -4,10 +4,12 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import critique from './api/critique.js';
 import chat from './api/chat.js';
+import room from './api/room.js';
+import league from './api/league.js';
 
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.vtt': 'text/vtt' };
 http.createServer(async (req, res) => {
-  const api = req.url.startsWith('/api/chat') ? chat : req.url.startsWith('/api/critique') ? critique : null;
+  const api = req.url.startsWith('/api/league') ? league : req.url.startsWith('/api/room') ? room : req.url.startsWith('/api/chat') ? chat : req.url.startsWith('/api/critique') ? critique : null;
   if (api) {
     let raw = ''; for await (const c of req) raw += c;
     req.body = raw;

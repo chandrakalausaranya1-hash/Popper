@@ -20,6 +20,7 @@
     </select>
     <button class="vis" id="visBtn" title="Who can see this tree"></button>
     <div class="lang"><button data-lang="en" class="on">EN</button><button data-lang="fr">FR</button></div>
+    <a class="btn ghost small" href="profile.html">Profile</a>
     <a class="btn ghost small" href="index.html" data-i18n="pitch">Pitch</a>
   </div>
 </header>
@@ -51,11 +52,30 @@
   <aside class="treepane">
     <div class="treehead">
       <span class="label" data-i18n="tree">Tree of thought</span>
+      <div class="treetools"><label class="tog"><input type="checkbox" id="hidePruned"> <span data-i18n="hidePruned">Hide pruned</span></label><button class="btn ghost small" id="exportBtn" data-i18n="export">Export</button></div>
       <div class="legend"><i class="lp"></i><span data-i18n="lgP">problem</span><i class="lb"></i><span data-i18n="lgB">baseline</span><i class="lc"></i><span data-i18n="lgC">conjecture</span><i class="lk"></i><span data-i18n="lgK">criticism</span></div>
     </div>
-    <div class="stats"><div><b id="sP">0</b><span data-i18n="sP">problems</span></div><div><b id="sC">0</b><span data-i18n="sC">conjectures</span></div><div><b id="sR">0</b><span data-i18n="sR">refuted</span></div><div><b id="sS">0</b><span data-i18n="sS">standing</span></div></div>
+    <div class="stats"><div><b id="sP">0</b><span data-i18n="sP">problems</span></div><div><b id="sA">0</b><span data-i18n="sA">active</span></div><div class="fz"><b id="sS">0</b><span data-i18n="sS">frozen</span></div><div class="pr"><b id="sR">0</b><span data-i18n="sR">pruned</span></div><div><b id="sE">0</b><span data-i18n="sE">experts</span></div></div>
+    <div id="studio" class="studio" hidden>
+      <div class="studio-head"><span class="label" id="stType"></span><button id="stClose" class="x" aria-label="close">×</button></div>
+      <p id="stText" class="st-text"></p>
+      <div class="st-actions" id="stConjActions">
+        <button class="btn small ghost" id="stFreeze" data-i18n="freeze">❄ Freeze</button>
+        <button class="btn small ghost" id="stPrune" data-i18n="prune">✂ Prune</button>
+      </div>
+      <form id="falsForm" class="fals" hidden>
+        <label for="falsIn" data-i18n="falsLbl">Falsification test: "If this is true, we should observe…"</label>
+        <div class="row"><input id="falsIn" maxlength="300" data-i18n-ph="falsPh" placeholder="…a prediction that could turn out wrong"><button class="btn small" data-i18n="test">Test it</button></div>
+      </form>
+      <div class="experts">
+        <div class="label" data-i18n="expLbl">Experts who could take this further</div>
+        <div id="expList"></div>
+        <p class="muted tiny" data-i18n="expNote">Sample mentor profiles for the demo.</p>
+      </div>
+    </div>
     <div id="tree" class="tree"><p class="muted tiny" data-i18n="treeEmpty">Your tree grows here as you talk. Click any node to talk about it.</p></div>
   </aside>
+<div id="toast" class="toast" hidden></div>
 </main>
 <script src="app.js" type="module"></script>
 </body>

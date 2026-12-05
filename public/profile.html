@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Popper · Knowledge profile</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="profile.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="index.html"><img src="logo.svg" alt="" width="26" height="26"> Popper</a>
+  <div class="ctrls">
+    <span class="badge">Rule engine · 0 AI calls</span>
+    <a class="btn ghost small" href="game.html">Play</a>
+    <a class="btn ghost small" href="app.html">Chat</a>
+    <a class="btn ghost small" href="index.html">Pitch</a>
+  </div>
+</header>
+<main class="pl">
+  <section class="left">
+    <div id="intro" class="card">
+      <div class="label">Knowledge profile</div>
+      <h1 id="domTitle"></h1>
+      <p class="muted">Each question is a problem. You guess first, in your own words, then reality answers: what the real experiment shows. Answers that survive get a counterexample. Refuted ideas open a new problem. You end with the tree of your conjectures, and people who believed what you believed and changed their minds for the same reasons.</p>
+      <button class="btn" id="startBtn">Start</button>
+    </div>
+    <div id="quiz" class="card" hidden>
+      <div class="qhead"><span class="label" id="qNode"></span><span class="muted tiny" id="qCount"></span></div>
+      <h2 id="qText"></h2>
+      <div id="guessBox" class="guess" hidden>
+        <label for="guessIn" class="muted tiny">Your conjecture first, in your own words. A wrong guess is useful too.</label>
+        <div class="row"><input id="guessIn" maxlength="200" placeholder="I think it's because…" autocomplete="off"><button class="btn small" id="guessBtn">Show explanations</button></div>
+        <button class="linkbtn tiny" id="guessSkip">Skip, show me the explanations</button>
+      </div>
+      <p id="guessEcho" class="muted tiny" hidden></p>
+      <div id="opts" class="opts"></div>
+      <div id="reality" class="reality" hidden>
+        <div class="rv"></div>
+        <div class="rmine muted tiny"></div>
+        <div class="rlab">What reality shows</div>
+        <div class="rreal"></div>
+        <button class="btn small">Next problem</button>
+      </div>
+    </div>
+    <div id="treeCard" class="card" hidden>
+      <div class="label">Your conjecture tree</div>
+      <p class="muted tiny">What you guessed, what you believed, and what reality did to it. This is your profile.</p>
+      <div id="tree" class="tree"></div>
+    </div>
+    <div id="result" hidden>
+      <div class="card">
+        <div class="label">Your knowledge profile</div>
+        <div class="sum" id="sum"></div>
+        <div class="row"><input id="nameIn" maxlength="24" placeholder="Your first name" aria-label="Your first name"><button class="btn small" id="saveBtn">Add me to the matching pool</button><button class="btn ghost small" id="againBtn">Take it again</button></div>
+      </div>
+      <div class="card">
+        <div class="label">Guides who could take you further</div>
+        <div id="guides" class="mlist"></div>
+        <p class="muted tiny" id="poolNote"></p>
+      </div>
+    </div>
+  </section>
+  <section class="right">
+   <div class="card">
+    <div class="ghead"><span class="label">Your profile, mapped live</span>
+      <div class="legend"><i class="k"></i>survived<i class="l"></i>learned here<i class="pa"></i>partly<i class="m"></i>still held<i class="u"></i>unsure<i class="f"></i>frontier<i class="n"></i>not reached</div></div>
+    <svg id="graph" viewBox="0 0 1000 720" role="img" aria-label="Knowledge graph"></svg>
+    <p class="muted tiny">Numbers show the order of your path. Dashed ring: your frontier.</p>
+   </div>
+   <div class="card">
+    <div class="label">Thinks like you</div>
+    <div id="peers" class="mlist"><p class="muted tiny">Answer a question to see matches appear.</p></div>
+   </div>
+   <div class="card">
+    <div class="label">Where you think differently</div>
+    <div id="diff" class="dlist"><p class="muted tiny">After each answer: how others answered the same question.</p></div>
+   </div>
+  </section>
+</main>
+<div id="toast" class="toast" hidden></div>
+<script src="profile.js" type="module"></script>
+</body>
+</html>

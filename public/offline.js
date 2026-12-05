@@ -5,6 +5,9 @@ const has = (t, re) => re.test(t.toLowerCase());
 const last = (nodes, type) => [...nodes].reverse().find(n => n.type === type);
 
 const GENERIC_CRIT = [
+  ['You have restated the problem in new words, but what mechanism makes it happen? An explanation says how, not just what.', 'What is the mechanism behind my idea?'],
+  ['Imagine the opposite of your idea were true. Would the world look any different? If not, your idea isn\'t saying much yet.', 'What would be different if my idea were false?'],
+  ['Which single fact, if you found it tomorrow, would make you drop this idea? If you can\'t name one, it can\'t be tested yet.', 'What one observation would make me drop this idea?'],
   ['If this worked as well as you hope, why isn\'t everyone already doing it? What do you know that others don\'t?', 'What do I know here that most people don\'t?'],
   ['Your idea could change in many details and still "work" in your head. That makes it easy to vary. What exactly would you see if it were wrong?', 'What result would prove my idea wrong?'],
   ['There is a hidden assumption here: that the people involved will behave the way you expect. What if they don\'t?', 'What happens if people don\'t behave as I expect?'],
@@ -54,29 +57,44 @@ export function offlineTurn(conv, userText) {
     st.step = 2; return { reply, ops };
   }
 
+  // falsification test on a selected conjecture
+  if (/^falsification test/i.test(userText) && focus && focus.type === 'conjecture') {
+    const pred = userText.split(/observe:?/i).pop().trim();
+    const risky = pred.split(/\s+/).length >= 6 && /\d|never|always|every|only|more|less|before|after|jamais|toujours|plus|moins/i.test(pred);
+    const crit = risky
+      ? `Good test: "${pred.slice(0, 80)}" could easily turn out false, so if it holds, your conjecture earns real credit. Nothing I know contradicts it yet, so the conjecture stands for now.`
+      : `This prediction is too safe: "${pred.slice(0, 80)}" would be true even if your conjecture were wrong, so it can't test anything. Make it riskier: a number, a "never", a "before/after".`;
+    ops.push({ op: 'add', ref: 'k1', type: 'criticism', text: risky ? 'Risky prediction survived the test' : 'Prediction too safe to test anything', parent: focus.id, author: 'ai' });
+    if (risky) ops.push({ op: 'status', id: focus.id, status: 'standing' });
+    return { reply: crit + (risky ? ' I\'ve frozen it.' : ' Try another prediction.'), ops };
+  }
+
   // step >= 2: the user's message is a conjecture on the focused or latest problem
   const prob = (focus && focus.type === 'problem') ? focus : (focus && focus.type === 'criticism') ? focus : last(nodes, 'problem');
   ops.push({ op: 'add', ref: 'c1', type: 'conjecture', text: userText.slice(0, 120), parent: prob.id, author: 'user' });
   let crit, next, status = 'refuted';
   const t = userText;
+  const generic = () => GENERIC_CRIT[(st.g = (st.g || 0) + 1) % GENERIC_CRIT.length];
   if (st.topic === 'money'&& st.branch === 'savings') {
     if (has(t, /crypto|bitcoin|stock|action|bourse|trading|forex/)) { crit = 'If you could reliably pick winners, professional traders with better data would already have taken that gain. Most of them fail to beat a simple index over 10 years. What makes you the exception?'; next = 'How do I grow money if I can\'t predict the market better than professionals?'; }
     else if (has(t, /property|real estate|immobilier|rent|loyer|flat|appart/)) { crit = 'Property can work, but your idea assumes prices keep rising and tenants keep paying. If both fail at once, you have a debt and no income. How much of that risk can you survive?'; next = 'How much loss can I survive, and does this plan stay under that limit?'; status = 'standing'; }
-    else { crit = GENERIC_CRIT[0][0]; next = GENERIC_CRIT[0][1]; }
+    else { [crit, next] = generic(); }
   } else if (st.topic === 'money') {
     if (has(t, /freelanc|skill|teach|tutor|cours|design|code|service|compétence/)) { crit = 'Selling a skill works without capital, so this survives my first test. But thousands already sell the same skill. Why would the first client pick you over someone with reviews?'; next = 'How do I get my first paying client without any reviews?'; status = 'standing'; }
     else if (has(t, /youtube|tiktok|influenc|instagram|content|contenu/)) { crit = 'Content can pay, but your guess skips time: most channels earn nothing for a year or more. Can you live that long on zero income? If not, the plan fails before it works.'; next = 'What can earn money this month while a slower project grows?'; }
-    else { crit = GENERIC_CRIT[0][0]; next = GENERIC_CRIT[0][1]; }
+    else { [crit, next] = generic(); }
   } else if (st.topic === 'quantum'&& st.branch === 'hs') {
     if (has(t, /split|both|two|half|deux|moitié|divise/)) { crit = 'If each particle split in two, we could catch half a particle at one slit. But every detector ever built finds a whole particle, never half. So what goes through the slits?'; next = 'A whole particle arrives, yet it acts as if it knew about both slits. How?'; }
     else if (has(t, /wave|onde|interfer/)) { crit = 'Waves explain the stripes well, so that part survives. But a wave spreads out, so why does each particle land as one single tiny dot instead of a smear across the screen?'; next = 'If it travels like a wave, why does it arrive like a particle?'; status = 'standing'; }
-    else { crit = 'Your idea explains the stripes, but does it explain why each particle lands as one dot? An explanation has to cover both facts at once.'; next = 'What explains both the single dots and the stripes?'; }
+    else if (!st.usedHs) { st.usedHs = 1; crit = 'Your idea explains the stripes, but does it explain why each particle lands as one dot? An explanation has to cover both facts at once.'; next = 'What explains both the single dots and the stripes?'; }
+    else { [crit, next] = generic(); }
   } else if (st.topic === 'quantum') {
     if (has(t, /knowledge|information|epistem|connaissance|our description|subjective/)) { crit = 'If the wave function is only our knowledge, how does it produce interference when one particle at a time goes through? Knowledge in a physicist\'s head can\'t push particles around.'; next = 'How can "mere knowledge" create a physical interference pattern?'; }
     else if (has(t, /real|physical|réel|physique|exists|existe/)) { crit = 'If it\'s real and it "collapses" when measured, you owe me a definition of measurement. A camera? A cat? A person? Wherever you draw that line, the line itself is easy to vary.'; next = 'If nothing special happens at measurement, what happens to the other outcomes?'; status = 'standing'; }
-    else { crit = 'That reads as a description, not an explanation. What would the world look like if you were wrong?'; next = 'What experiment could tell the two views apart?'; }
+    else if (!st.usedAdv) { st.usedAdv = 1; crit = 'That reads as a description, not an explanation. What would the world look like if you were wrong?'; next = 'What experiment could tell the two views apart?'; }
+    else { [crit, next] = generic(); }
   } else {
-    const g = GENERIC_CRIT[st.g++ % GENERIC_CRIT.length]; crit = g[0]; next = g[1];
+    [crit, next] = generic();
     if (userText.split(/\s+/).length > 25) status = 'standing';
   }
   ops.push({ op: 'add', ref: 'k1', type: 'criticism', text: crit.split(/(?<=[.?!])\s/)[0].slice(0, 140), parent: 'c1', author: 'ai' });
