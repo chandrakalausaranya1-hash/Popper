@@ -6,7 +6,8 @@ A critical AI sounding board named after Karl Popper and built on his and David 
 finds your baseline (where you start), reframes broad problems, then runs **problem > conjecture > criticism > new problem**
 in the background. Only the creative part is shown: a live tree of thought beside the chat.
 
-- `/` : pitch page (6 slides, arrow keys or scroll, English with French subtitles)
+- `/` : redirects to `/game` (the Popper card game)
+- `/index` : old pitch page (6 slides, arrow keys or scroll, English with French subtitles)
 - `/app` : the sounding board. Deep links: `/app#money`, `/app#quantum`. Add `&offline=1` to force the scripted critic.
 - `/classic` : the first prototype (fixed demo problems)
 - `/api/chat` : serverless function. Claude replies in chat and returns tree operations as JSON. Key stays server-side.
