@@ -32,19 +32,19 @@ function renderDecks() {
   const box = $('#decks'); box.innerHTML = '';
   for (const [k, d] of Object.entries(DECKS)) {
     const b = el('button', 'deckpick' + (k === deckKey ? ' on' : ''));
-    b.append(el('small', '', (BUILTIN[k] ? '' : '📥 ') + (d.short || 'Quantum mechanics')), el('b', '', d.title), el('span', '', d.subtitle));
+    b.append(el('small', '', (BUILTIN[k] ? '' : '📥 ') + (d.short || 'Quantum mechanics')), el('b', '', d.title));
+    if (d.subtitle) b.title = d.subtitle;
     b.onclick = () => selectDeck(k);
     box.append(b);
   }
-  const add = el('button', 'deckpick add'); add.append(el('b', '', '＋ Add a deck'), el('span', '', 'Import one a friend shared, or make your own with an AI chatbot.'));
-  add.onclick = () => deckUI.open('import'); box.append(add);
+
   const sets = setsOf(DECKS[deckKey]);
-  $('#deckTitle').textContent = sets.length > 1 ? `Pick a deck. Each run is ${deck.experiments.length} real experiments, from ${sets.length} different sets.` : `Pick a deck. Each one is ${deck.experiments.length} real experiments.`;
+  $('#deckTitle').textContent = `${deck.experiments.length} real experiments · about 3 min · no AI at play time`;
   const sp = $('#setPick'); sp.innerHTML = ''; sp.hidden = sets.length < 2;
   if (sets.length > 1) {
     sp.append(el('span', 'muted tiny', 'Experiments:'));
     sets.forEach((st, i) => { const b = el('button', 'setchip' + (i === setIdx ? ' on' : ''), `Set ${i + 1} · ${st.name}`); b.onclick = () => { setIdx = i; deck = activeDeck(DECKS[deckKey], i); renderDecks(); renderMap(); }; sp.append(b); });
-    sp.append(el('span', 'muted tiny', 'Same theory cards, new evidence. Runs take turns.'));
+    sp.title = 'Same theory cards, new evidence. Runs take turns.';
   }
 }
 function selectDeck(k) {
@@ -59,6 +59,7 @@ const deckUI = initDeckUI({
   toast: t => toast(t),
 });
 $('#shareDeckBtn').onclick = () => deckUI.open('share');
+$('#addDeckBtn').onclick = () => deckUI.open('import');
 // Memory review (spaced repetition): due cards from every deck you have.
 const review = initReview({
   enter: () => { phase = 'daily'; $('#intro').hidden = true; $('#play').hidden = true; $('#end').hidden = true; $('#dock').hidden = true; showTab('table'); },

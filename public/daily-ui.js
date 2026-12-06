@@ -57,7 +57,7 @@ export function initDaily({ toast, enter, leave, showTab, copy }) {
   // ---- Intro card
   function renderCard() {
     const done = loadAll()[day];
-    $('#chalNo').textContent = `🏆 Daily understanding challenge #${day}`;
+    $('#chalNo').textContent = `🏆 Daily challenge #${day}`;
     $('#chalStatus').textContent = done
       ? `Done today: ${done.score} / ${MAX_SCORE} · ${done.emoji}${done.posted ? ' · posted to the league' : ''}`
       : `Same 5 questions for everyone today, from every deck. Play it solo${league && league.kind !== 'none' ? ', then compare in the league' : ''}.`;

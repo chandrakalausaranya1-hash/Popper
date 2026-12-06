@@ -23,20 +23,26 @@
   <section class="table tabsec on" id="tab-table">
     <div id="intro" class="intro">
       <div class="daily"><span id="dailyNo">Daily Experiment</span><span class="streak" id="streak"></span></div>
-      <h1>Bet on your ideas.<br>Let reality knock them down.</h1>
+      <h1>Bet on your ideas.<br><span>Let reality knock them down.</span></h1>
       <div class="decks" id="decks"></div>
       <div class="setpick" id="setPick" hidden></div>
-      <p class="lead"><span id="deckTitle"></span> <button class="linkbtn" id="shareDeckBtn">Share this deck</button></p>
-      <ol class="how">
-        <li><b>Back a theory.</b> Drag a card from your hand onto the table.</li>
-        <li><b>Bet.</b> Hedge: your coins are safe, but you earn nothing. Bold: if your theory survives you win double your stake, if it's refuted you lose it.</li>
-        <li><b>Fire.</b> The real experiment answers. Facts can't be argued with.</li>
-        <li><b>Come back.</b> Refuted? Propose a better theory that fits every fact: that's Insight.</li>
-      </ol>
-      <button class="btn big" id="startBtn">Start the run</button>
-      <div class="stubs"><button class="btn ghost small" disabled title="Coming soon">Classroom mode · soon</button><span class="muted tiny">5 experiments per deck · about 3 minutes · no AI at play time</span></div>
-      <div class="chal" id="chalCard"><div class="chaltxt"><small id="chalNo">🏆 Daily understanding challenge</small><b>5 questions, every deck, 2 minutes</b><span id="chalStatus"></span></div><button class="btn" id="chalBtn">Take the challenge</button></div>
-      <div class="chal mem" id="memCard" hidden><div class="chaltxt"><small>🧠 Memory review · spaced repetition</small><b>Remember what you learned</b><span id="memStatus"></span></div><button class="btn" id="memBtn">Review</button></div>
+      <div class="startrow">
+        <button class="btn big" id="startBtn">Start the run</button>
+        <div class="startmeta"><span class="muted tiny" id="deckTitle"></span><span class="deckacts"><button class="linkbtn" id="addDeckBtn" title="Import one a friend shared, or make your own with an AI chatbot">＋ Add a deck</button> · <button class="linkbtn" id="shareDeckBtn">Share this deck</button></span></div>
+      </div>
+      <details class="how">
+        <summary>How to play</summary>
+        <ol>
+          <li><b>Back a theory.</b> Drag a card from your hand onto the table.</li>
+          <li><b>Bet.</b> Hedge: your coins are safe, but you earn nothing. Bold: if your theory survives you win double your stake, if it's refuted you lose it.</li>
+          <li><b>Fire.</b> The real experiment answers. Facts can't be argued with.</li>
+          <li><b>Come back.</b> Refuted? Propose a better theory that fits every fact: that's Insight.</li>
+        </ol>
+      </details>
+      <div class="extras">
+        <div class="chal" id="chalCard"><div class="chaltxt"><small id="chalNo">🏆 Daily understanding challenge</small><b>5 questions · 2 minutes</b><span id="chalStatus"></span></div><button class="btn small" id="chalBtn">Take the challenge</button></div>
+        <div class="chal mem" id="memCard" hidden><div class="chaltxt"><small>🧠 Memory review</small><b>Remember what you learned</b><span id="memStatus"></span></div><button class="btn small" id="memBtn">Review</button></div>
+      </div>
     </div>
 
     <div id="daily" hidden></div>

@@ -9,7 +9,7 @@ const TYPE = { predict: 'Remember: what happens?', refutes: 'Remember: what does
 export function initReview({ enter, leave, getDecks }) {
   function renderCard() {
     const st = stats(), c = $('#memCard');
-    c.hidden = false;
+    c.hidden = !st.total;
     const b = $('#memBtn');
     if (!st.total) {
       $('#memStatus').textContent = 'Every fact you meet in a run or a daily challenge becomes a memory card. It comes back just before you would forget it.';
