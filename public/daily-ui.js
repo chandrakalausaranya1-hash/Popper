@@ -52,7 +52,7 @@ export function initDaily({ toast, enter, leave, showTab, copy }) {
   const day = dayNumber();
   const qs = dailyQuestions(day);
   let league = null, i = 0, answers = [];
-  const leagueReady = connectLeague().then(l => { league = l; renderLeague(); renderCard(); return l; });
+  const leagueReady = connectLeague().then(l => { league = l; renderLeague().catch(console.warn); renderCard(); return l; }).catch(e => { console.warn(e); return null; });
 
   // ---- Intro card
   function renderCard() {
@@ -87,7 +87,7 @@ export function initDaily({ toast, enter, leave, showTab, copy }) {
         return { ok, line: `${ok ? '✓ Right' : '✗ Not this time'} · ${pts > 0 ? '+' : ''}${pts}`, cls: pts > 0 ? 'pos' : pts < 0 ? 'neg' : 'zero' };
       },
       nextLabel: i < qs.length - 1 ? 'Next question →' : 'See my score',
-      onNext: () => { if (++i < qs.length) ask(); else finish(); },
+      onNext: () => { if (++i < qs.length) ask(); else finish().catch(console.warn); },
     });
   }
 
@@ -97,7 +97,7 @@ export function initDaily({ toast, enter, leave, showTab, copy }) {
     saveDay(day, rec); renderCard();
     result(rec);
     await leagueReady;
-    if (league?.me()) post(rec);
+    if (league?.me()) post(rec).catch(console.warn);
   }
 
   // ---- Result + league call to action
@@ -119,7 +119,7 @@ export function initDaily({ toast, enter, leave, showTab, copy }) {
     acts.append(cp, back, lg); c.append(acts);
     const cta = el('div', 'box lcta'); cta.id = 'leagueCta'; c.append(cta);
     box.append(c);
-    leagueReady.then(() => renderCta(rec));
+    leagueReady.then(() => renderCta(rec)).catch(console.warn);
   }
   function renderCta(rec) {
     const cta = $('#leagueCta'); if (!cta) return; cta.innerHTML = '';
@@ -127,7 +127,7 @@ export function initDaily({ toast, enter, leave, showTab, copy }) {
     if (rec.posted) { cta.append(el('div', 'lbl', '🏆 Posted to the league'), el('p', 'note', 'Your score counts toward this week\'s best understander.')); return; }
     if (league.me()) { cta.append(el('p', 'note', 'Posting your score…')); return; }
     cta.append(el('div', 'lbl', '🏆 Compare with other players (optional)'));
-    cta.append(joinForm(() => post(rec)));
+    cta.append(joinForm(() => post(rec).catch(console.warn)));
   }
   async function post(rec) {
     try {
@@ -148,7 +148,7 @@ export function initDaily({ toast, enter, leave, showTab, copy }) {
     row.append(inp, b); f.append(row);
     f.onsubmit = async e => {
       e.preventDefault(); b.disabled = true;
-      try { await league.join(inp.value); renderLeague(); toast(`Welcome, ${league.me().name}`); if (after) after(); }
+      try { await league.join(inp.value); renderLeague().catch(console.warn); toast(`Welcome, ${league.me().name}`); if (after) after(); }
       catch (err) { toast(err.message); b.disabled = false; }
     };
     return f;
@@ -164,7 +164,7 @@ export function initDaily({ toast, enter, leave, showTab, copy }) {
     box.append(el('p', 'tiny muted', 'Best understander = the highest total of daily understanding scores over the last 7 days. A score counts right answers, weighted by honest confidence.'));
     const done = loadAll()[day];
     const tb = el('button', 'btn small', done ? `Today: ${done.score}/${MAX_SCORE} ${done.emoji}` : `Take today's challenge #${day}`); tb.onclick = start; box.append(tb);
-    if (league && league.kind !== 'none' && !league.me()) box.append(joinForm(() => { const d = loadAll()[day]; if (d && !d.posted) post(d); }));
+    if (league && league.kind !== 'none' && !league.me()) box.append(joinForm(() => { const d = loadAll()[day]; if (d && !d.posted) post(d).catch(console.warn); }));
     const holder = el('div'); holder.id = 'boards'; box.append(holder);
     if (league && league.kind !== 'none') { try { renderBoards(await league.board(day)); } catch (e) { holder.append(el('p', 'tiny muted', e.message)); } }
     else renderLocal();
@@ -191,6 +191,6 @@ export function initDaily({ toast, enter, leave, showTab, copy }) {
     if (days.length) s.append(el('div', 'lrow me', `Week total: ${days.reduce((a, x) => a + x.score, 0)}`));
     h.append(s);
   }
-  renderLeague();
+  renderLeague().catch(console.warn);
   return { start, openLeague };
 }

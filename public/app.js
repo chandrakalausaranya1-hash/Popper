@@ -242,11 +242,11 @@ function applyLang() {
 function renderAll() { applyLang(); renderChat(); renderTree(); renderFocus(); renderTreeSel(); renderMode(); renderSugg(); renderStudio(); }
 
 // ---- events
-$('#form').addEventListener('submit', e => { e.preventDefault(); const v = $('#input').value; $('#input').value = ''; autosize(); send(v); });
+$('#form').addEventListener('submit', e => { e.preventDefault(); const v = $('#input').value; $('#input').value = ''; autosize(); send(v).catch(console.warn); });
 $('#input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#form').requestSubmit(); } });
 const autosize = () => { const i = $('#input'); i.style.height = 'auto'; i.style.height = Math.min(i.scrollHeight, 140) + 'px'; };
 $('#input').addEventListener('input', autosize);
-document.querySelectorAll('.ex').forEach(b => b.onclick = () => { newTree(); send(b.dataset.ex); });
+document.querySelectorAll('.ex').forEach(b => b.onclick = () => { newTree(); send(b.dataset.ex).catch(console.warn); });
 $('#newBtn').onclick = () => newTree();
 $('#treeSel').onchange = e => openTree(e.target.value);
 $('#modelSel').onchange = e => { if (cur) { cur.model = e.target.value; save(); } renderMode(); };
@@ -258,12 +258,12 @@ $('#stPrune').onclick = () => setStatus('refuted');
 $('#hidePruned').onchange = () => renderTree();
 $('#falsForm').addEventListener('submit', e => {
   e.preventDefault(); const v = $('#falsIn').value.trim(); const n = cur.nodes.find(x => x.id === cur.focus); if (!v || !n) return;
-  $('#falsIn').value = ''; send(`Falsification test for "${n.text}": if it is true, we should observe: ${v}`, n.id);
+  $('#falsIn').value = ''; send(`Falsification test for "${n.text}": if it is true, we should observe: ${v}`, n.id).catch(console.warn);
 });
 $('#exportBtn').onclick = () => {
   if (!cur || !cur.nodes.length) return;
   const txt = exportText(); let ok = false;
-  try { navigator.clipboard.writeText(txt).then(() => toast(t('copied'))).catch(() => {}); ok = true; } catch { /* no clipboard */ }
+  if (navigator.clipboard?.writeText) { Promise.resolve().then(() => navigator.clipboard.writeText(txt)).then(() => toast(t('copied'))).catch(() => {}); ok = true; }
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt + '\n\n' + JSON.stringify(cur.nodes, null, 2)], { type: 'text/markdown' })); a.download = (cur.title || 'popper-tree').replace(/[^\w]+/g, '-').slice(0, 40) + '.md'; a.click(); if (!ok) toast(t('exported')); } catch { /* downloads blocked */ }
 };
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set('sl-lang', lang); renderAll(); });
@@ -271,12 +271,12 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang 
 // voice input (Web Speech API, Chrome/Edge/Safari)
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null;
 let dict = null; let dictOn = false; let dBase = '', dFinals = '';
-getDict().then(d => {
+getDict().catch(() => null).then(d => {
   dict = d; if (!d) return;
   d.onPartial(({ text }) => { $('#input').value = [dBase, dFinals, text].filter(Boolean).join(' '); autosize(); });
   d.onFinal(({ text }) => { dFinals = [dFinals, text].filter(Boolean).join(' '); $('#input').value = [dBase, dFinals].filter(Boolean).join(' '); autosize(); });
   d.onState(({ state }) => { dictOn = state === 'listening'; $('#mic').classList.toggle('on', dictOn); });
-});
+}).catch(console.warn);
 $('#mic').onclick = () => {
   if (dict) {
     if (dictOn) { dict.stop().catch(() => {}); return; }
@@ -297,8 +297,8 @@ $('#mic').onclick = () => {
 const ex = params.get('ex') || location.hash.replace('#', '').replace('ex-', '') || null;
 if (trees.length && !ex) cur = trees[0];
 renderAll();
-if (ex === 'money' || ex === 'quantum') { try { history.replaceState(null, '', location.pathname); } catch { /* sandboxed */ } newTree(); send(ex === 'money' ? 'I want to make money' : 'I want to understand quantum mechanics'); }
+if (ex === 'money' || ex === 'quantum') { try { history.replaceState(null, '', location.pathname); } catch { /* sandboxed */ } newTree(); send(ex === 'money' ? 'I want to make money' : 'I want to understand quantum mechanics').catch(console.warn); }
 addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '');
-  if (h === 'money' || h === 'quantum') { try { history.replaceState(null, '', location.pathname); } catch { /* sandboxed */ } newTree(); send(h === 'money' ? 'I want to make money' : 'I want to understand quantum mechanics'); }
+  if (h === 'money' || h === 'quantum') { try { history.replaceState(null, '', location.pathname); } catch { /* sandboxed */ } newTree(); send(h === 'money' ? 'I want to make money' : 'I want to understand quantum mechanics').catch(console.warn); }
 });

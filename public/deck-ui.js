@@ -45,17 +45,17 @@ export function initDeckUI({ getDeck, onAdded, onRemoved, toast }) {
   function show(tab) {
     document.querySelectorAll('#dlgTabs button').forEach(b => b.classList.toggle('on', b.dataset.p === tab));
     document.querySelectorAll('.dlgp').forEach(p => p.hidden = p.id !== 'p-' + tab);
-    if (tab === 'share') renderShare();
+    if (tab === 'share') renderShare().catch(console.warn);
     if (tab === 'create') renderPrompt();
   }
 
   // ---- Import
   const out = $('#importOut');
   const fileIn = $('#fileIn'), drop = $('#fileDrop');
-  fileIn.onchange = async () => { const f = fileIn.files[0]; if (f) { $('#pasteIn').value = await f.text(); check(); } fileIn.value = ''; };
+  fileIn.onchange = async () => { const f = fileIn.files[0]; if (f) { $('#pasteIn').value = await f.text(); check().catch(console.warn); } fileIn.value = ''; };
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('hot'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('hot'));
-  drop.addEventListener('drop', async e => { e.preventDefault(); drop.classList.remove('hot'); const f = e.dataTransfer.files[0]; if (f) { $('#pasteIn').value = await f.text(); check(); } });
+  drop.addEventListener('drop', async e => { e.preventDefault(); drop.classList.remove('hot'); const f = e.dataTransfer.files[0]; if (f) { $('#pasteIn').value = await f.text(); check().catch(console.warn); } });
   $('#checkBtn').onclick = check;
   let fromFriend = false;
   async function check() {
@@ -129,7 +129,7 @@ export function initDeckUI({ getDeck, onAdded, onRemoved, toast }) {
 
   // A shared link opened: #deck=... goes straight to the import check.
   function fromLink() {
-    if (/[#&]deck=/.test(location.hash)) { open('import'); $('#pasteIn').value = location.href; fromFriend = true; check().then(() => { fromFriend = false; }); history.replaceState(null, '', location.pathname); }
+    if (/[#&]deck=/.test(location.hash)) { open('import'); $('#pasteIn').value = location.href; fromFriend = true; check().catch(console.warn).finally(() => { fromFriend = false; }); history.replaceState(null, '', location.pathname); }
   }
   fromLink();
   window.addEventListener('hashchange', fromLink);

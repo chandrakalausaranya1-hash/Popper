@@ -5,10 +5,10 @@ import { dayNumber, scoreAnswers, dailyEmoji, N_QUESTIONS, CONF } from '../publi
 import * as db from '../lib/league-store.js';
 
 const hits = new Map();
-function limited(ip) { const now = Date.now(); const a = (hits.get(ip) || []).filter(t => now - t < 10_000); a.push(now); hits.set(ip, a); return a.length > 40; }
+function limited(ip) { const now = Date.now(); if (hits.size > 5000) hits.clear(); const a = (hits.get(ip) || []).filter(t => now - t < 10_000); a.push(now); hits.set(ip, a); return a.length > 40; }
 const hash = k => createHash('sha256').update(String(k)).digest('hex');
 const PID_RE = /^[a-f0-9]{16}$/;
-const cleanName = n => String(n || '').normalize('NFKC').replace(/[^\p{L}\p{N} _.'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+const cleanName = n => String(n || '').slice(0, 200).normalize('NFKC').replace(/[^\p{L}\p{N} _.'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20);
 const WEEK = 7;
 
 async function boards(day, me) {
@@ -36,12 +36,14 @@ export default async function handler(req, res) {
     const url = new URL(req.url, 'http://x');
     const today = dayNumber();
     if (req.method === 'GET') {
-      const day = Math.min(today, Math.max(1, parseInt(url.searchParams.get('day') || today, 10) || today));
+      const day = Math.min(today, Math.max(1, Number.parseInt(url.searchParams.get('day') || today, 10) || today));
       const me = PID_RE.test(url.searchParams.get('pid') || '') ? url.searchParams.get('pid') : null;
       return res.status(200).json(await boards(day, me));
     }
     if (req.method !== 'POST') return res.status(405).json({ error: 'GET or POST' });
-    let b = req.body; if (typeof b === 'string') b = JSON.parse(b || '{}'); b = b || {};
+    let b = req.body;
+    if (typeof b === 'string') { if (b.length > 20_000) return res.status(413).json({ error: 'too big' }); try { b = JSON.parse(b || '{}'); } catch { return res.status(400).json({ error: 'Bad JSON' }); } }
+    if (!b || typeof b !== 'object') b = {};
     if (b.op === 'join') {
       const name = cleanName(b.name);
       if (name.length < 2) return res.status(400).json({ error: 'Pick a nickname of 2 to 20 letters or digits.' });
@@ -53,13 +55,14 @@ export default async function handler(req, res) {
     const pid = String(b.pid || '');
     if (!PID_RE.test(pid)) return res.status(400).json({ error: 'bad player' });
     const kh = await db.playerKey(pid);
-    if (!kh || kh !== hash(b.key)) return res.status(403).json({ error: 'unknown player' });
+    if (!kh || kh !== hash(String(b.key || '').slice(0, 64))) return res.status(403).json({ error: 'unknown player' });
     if (b.op === 'rename') {
-      const name = cleanName(b.name); if (name.length < 2) return res.status(400).json({ error: 'Pick a nickname of 2 to 20 letters or digits.' });
+      const name = cleanName(b.name);
+      if (name.length < 2) { return res.status(400).json({ error: 'Pick a nickname of 2 to 20 letters or digits.' }); }
       await db.rename(pid, name); return res.status(200).json({ name });
     }
     if (b.op === 'submit') {
-      const day = parseInt(b.day, 10);
+      const day = Number.parseInt(b.day, 10);
       if (!(day === today || day === today - 1)) return res.status(400).json({ error: 'That challenge is closed.' });
       const answers = (Array.isArray(b.answers) ? b.answers : []).slice(0, N_QUESTIONS).map(a => ({ choice: String(a?.choice || '').slice(0, 24), conf: CONF[a?.conf] ? a.conf : 'guess' }));
       if (answers.length !== N_QUESTIONS) return res.status(400).json({ error: 'answers missing' });

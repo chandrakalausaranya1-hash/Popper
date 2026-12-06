@@ -47,7 +47,7 @@
           <div class="face back"><div class="cardback"><span>POPPER</span><small>experiment</small></div></div>
           <div class="face front">
             <div class="ehead"><span class="etag" id="eTag"></span><span class="boss" id="eBoss" hidden>Boss · counterexample</span></div>
-            <h2 id="eTitle"></h2>
+            <h2 id="eTitle">Experiment</h2>
             <p class="setup" id="eSetup"></p>
             <div class="lab"><canvas id="lab" width="720" height="230" aria-label="The experiment"></canvas><div class="chat" id="chat" hidden></div></div>
             <p class="eq" id="eQ"></p>
@@ -80,8 +80,8 @@
   <div class="seg" id="dlgTabs"><button data-p="import" class="on">Import</button><button data-p="create">Create with AI</button><button data-p="share">Share</button></div>
   <div class="dlgp" id="p-import">
     <p class="note">Add a deck a friend shared, or one you made. A deck is a plain data file (.json): it can't run code, and the game checks it before you play.</p>
-    <label class="filedrop" id="fileDrop"><input type="file" id="fileIn" accept=".json,application/json,text/plain" hidden>📄 <b>Choose a deck file</b> <span class="muted">or drop it here</span></label>
-    <textarea id="pasteIn" class="tin" rows="4" placeholder="…or paste a deck file, a Popper share link, or an https link to a .json file"></textarea>
+    <label class="filedrop" id="fileDrop"><input type="file" id="fileIn" aria-label="Deck file" accept=".json,application/json,text/plain" hidden>📄 <b>Choose a deck file</b> <span class="muted">or drop it here</span></label>
+    <textarea id="pasteIn" aria-label="Paste a deck, share link or .json link" class="tin" rows="4" placeholder="…or paste a deck file, a Popper share link, or an https link to a .json file"></textarea>
     <div class="actions"><button class="btn" id="checkBtn">Check the deck</button></div>
     <div id="importOut"></div>
     <h4>My decks</h4><div id="myDecks"></div>
@@ -89,19 +89,19 @@
   <div class="dlgp" id="p-create" hidden>
     <ol class="steps">
       <li><b>Pick a topic.</b>
-        <div class="fields"><input id="pTopic" class="tin" placeholder="Topic, e.g. Why do vaccines work?"><input id="pLevel" class="tin" placeholder="Players, e.g. 15-year-olds, no maths"><input id="pLang" class="tin" value="English" aria-label="Language"></div></li>
+        <div class="fields"><input id="pTopic" aria-label="Topic" class="tin" placeholder="Topic, e.g. Why do vaccines work?"><input id="pLevel" aria-label="Players" class="tin" placeholder="Players, e.g. 15-year-olds, no maths"><input id="pLang" class="tin" value="English" aria-label="Language"></div></li>
       <li><b>Copy the prompt</b> and paste it into the best AI chatbot you can use.</li>
       <li><b>Import its answer.</b> Save it as a .json file or copy it, then import it here. The game checks it, and you play it once before you share it.</li>
     </ol>
     <div class="actions"><button class="btn" id="copyPrompt">Copy the prompt</button><button class="btn ghost" id="dlPrompt">Download it</button><button class="btn ghost" id="toImport">I have the answer → Import</button></div>
-    <textarea id="promptFallback" class="tin" rows="4" hidden readonly></textarea>
+    <textarea id="promptFallback" aria-label="Prompt text to copy" class="tin" rows="4" hidden readonly></textarea>
     <details class="pv"><summary>Read the prompt</summary><pre id="promptView"></pre></details>
     <p class="note">The AI writes the deck once. Playing never uses AI. Ask it to use only real experiments and sources, and check them yourself.</p>
   </div>
   <div class="dlgp" id="p-share" hidden>
     <p>Share <b id="shareName"></b> with friends or a class.</p>
     <div class="actions"><button class="btn" id="copyLink">Copy share link</button><button class="btn ghost" id="nativeShare" hidden>Share…</button><button class="btn ghost" id="dlDeck">Download deck file</button><button class="btn ghost" id="copyJson">Copy as text</button></div>
-    <textarea id="shareFallback" class="tin" rows="3" hidden readonly></textarea>
+    <textarea id="shareFallback" aria-label="Share link or deck text to copy" class="tin" rows="3" hidden readonly></textarea>
     <p class="note" id="shareNote"></p>
   </div>
 </dialog>

@@ -27,7 +27,7 @@
     </div>
     <div id="problems" class="grid3"></div>
     <form id="ownForm" class="own">
-      <input id="ownInput" maxlength="300" data-i18n-ph="ownPh" placeholder="…or bring your own problem (e.g. Why do we dream?)">
+      <input id="ownInput" aria-label="Your own problem" maxlength="300" data-i18n-ph="ownPh" placeholder="…or bring your own problem (e.g. Why do we dream?)">
       <button class="btn small" data-i18n="start">Start</button>
     </form>
   </section>
@@ -38,14 +38,14 @@
       <div class="main">
         <div class="card problem">
           <div class="label" data-i18n="problemLbl">Problem</div>
-          <h2 id="problemText"></h2>
+          <h2 id="problemText">Problem</h2>
         </div>
 
         <form id="conjForm" class="card">
           <div class="label" data-i18n="conjLbl">Your conjecture</div>
           <p class="muted hint" data-i18n="conjHint">Commit to a guess before you get any help. Bold and wrong beats vague and safe.</p>
           <div id="chips" class="chips"></div>
-          <textarea id="conj" rows="3" maxlength="1000" required data-i18n-ph="conjPh" placeholder="I think it's because…"></textarea>
+          <textarea id="conj" aria-label="Your conjecture" rows="3" maxlength="1000" required data-i18n-ph="conjPh" placeholder="I think it's because…"></textarea>
           <div class="row">
             <button class="btn" id="submitBtn"><span data-i18n="submit">Submit to criticism</span></button>
             <span class="muted tiny" data-i18n="noAnswer">No answers here. Only better problems.</span>

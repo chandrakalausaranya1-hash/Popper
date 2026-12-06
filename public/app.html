@@ -42,7 +42,7 @@
       <div id="sugg" class="sugg"></div>
       <form id="form" class="inputrow">
         <button type="button" id="mic" class="iconbtn" title="Speak" aria-label="Speak">🎙</button>
-        <textarea id="input" rows="1" maxlength="1500" data-i18n-ph="ph" placeholder="Type or speak your problem, your guess, or your doubt…"></textarea>
+        <textarea id="input" aria-label="Your message" rows="1" maxlength="1500" data-i18n-ph="ph" placeholder="Type or speak your problem, your guess, or your doubt…"></textarea>
         <button class="btn" id="send" data-i18n="send">Send</button>
       </form>
       <div class="status"><span id="mode"></span></div>
@@ -65,7 +65,7 @@
       </div>
       <form id="falsForm" class="fals" hidden>
         <label for="falsIn" data-i18n="falsLbl">Falsification test: "If this is true, we should observe…"</label>
-        <div class="row"><input id="falsIn" maxlength="300" data-i18n-ph="falsPh" placeholder="…a prediction that could turn out wrong"><button class="btn small" data-i18n="test">Test it</button></div>
+        <div class="row"><input id="falsIn" aria-label="Falsification test" maxlength="300" data-i18n-ph="falsPh" placeholder="…a prediction that could turn out wrong"><button class="btn small" data-i18n="test">Test it</button></div>
       </form>
       <div class="experts">
         <div class="label" data-i18n="expLbl">Experts who could take this further</div>

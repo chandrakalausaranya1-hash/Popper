@@ -173,6 +173,7 @@ function renderBet() {
 }
 
 async function fire() {
+  if (phase !== 'bet') return; // ignore double clicks and stale buttons
   phase = 'fire';
   const e = exp(deck, s);
   $('#fireBtn').disabled = true;
@@ -180,7 +181,7 @@ async function fire() {
   await animateLab(e);
   const before = [...s.hand], coins0 = s.coins;
   const rec = settle(deck, s, chosen, level, stake);
-  renderStats(coins0);
+  renderStats();
   if (rec.net) floatText(rec.net > 0 ? `+${rec.net} 🪙` : `${rec.net} 🪙`, rec.net > 0 ? 'var(--green)' : 'var(--red)');
   if (rec.xp) setTimeout(() => floatText(`+${rec.xp} 💡`, 'var(--blue)'), 400);
   showResult(rec, before);
@@ -322,7 +323,7 @@ function interpretPhase() {
     out.innerHTML = ''; out.append(pf);
     const acts = el('div', 'actions');
     const last = s.round === deck.experiments.length - 1;
-    const b = el('button', 'btn', last ? 'Finish the run' : 'Next experiment →'); b.onclick = () => { if (nextRound(deck, s)) beginRound(); else endScreen(); };
+    const b = el('button', 'btn', last ? 'Finish the run' : 'Next experiment →'); b.onclick = () => { if (phase !== 'interpret') return; if (nextRound(deck, s)) beginRound(); else endScreen(); };
     acts.append(b); out.append(acts);
     sub(`You read it as: ${it.text}. Pitfall flipped.`);
     renderSide();
@@ -377,7 +378,7 @@ function endScreen() {
 
 // ---------- rendering helpers
 function card(id, extra) {
-  const t = T(id);
+  const t = T(id) || { name: String(id), icon: '', claim: '' };
   const c = el('button', 'card'); c.type = 'button'; c.dataset.id = id;
   c.append(el('div', 'ty', t.custom ? 'Your theory' : 'Theory'), el('div', 'ic', t.icon), el('div', 'nm', t.name), el('div', 'cl', t.claim));
   const st = s?.stars[id]; if (st) c.append(el('div', 'stars', '★'.repeat(Math.min(st, 4))));

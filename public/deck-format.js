@@ -7,9 +7,11 @@ export const FORMAT = 'popper-deck/1';
 export const VISUALS = ['chat', 'stripes', 'dots', 'bands'];
 const LIM = { id: 24, title: 80, short: 32, name: 40, claim: 220, icon: 8, text: 600, line: 400, tag: 40 };
 
+const trimDashes = v => { let a = 0, b = v.length; while (a < b && v[a] === '-') a++; while (b > a && v[b - 1] === '-') b--; return v.slice(a, b); };
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 const str = (v, max) => (typeof v === 'string' || typeof v === 'number') ? String(v).replace(/\s+/g, ' ').trim().slice(0, max) : '';
-const slug = v => str(v, 60).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, LIM.id);
+const slugBase = v => str(v, 60).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-');
+const slug = v => trimDashes(slugBase(v)).slice(0, LIM.id);
 const keyOk = k => /^[A-Za-z0-9_-]{1,24}$/.test(k);
 
 // Check a deck and return a clean copy: only known fields, strings capped, defaults filled in.
@@ -158,7 +160,7 @@ export function deckToJSON(deck) {
 }
 
 // Share links carry the whole deck in the link itself (#deck=...), compressed, so no server is needed.
-const b64url = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const b64url = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); let out = btoa(s).replace(/\+/g, '-').replace(/\//g, '_'); while (out.endsWith('=')) out = out.slice(0, -1); return out; };
 const unb64url = t => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/')); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; };
 async function pipe(bytes, stream) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
 export async function encodeShare(deck) {

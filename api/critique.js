@@ -12,8 +12,10 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0] || 'local';
   if (limited(ip)) return res.status(429).json({ error: 'Too many requests, slow down.' });
-  const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body;
-  const input = validate(body);
+  let body = req.body;
+  if (typeof body === 'string' && body.length > 50_000) return res.status(413).json({ error: 'Too big' });
+  try { if (typeof body === 'string') body = JSON.parse(body || '{}'); } catch { return res.status(400).json({ error: 'Bad JSON' }); }
+  const input = validate(body || {});
   if (input.error) return res.status(400).json({ error: input.error });
   try {
     const result = await critique(input);

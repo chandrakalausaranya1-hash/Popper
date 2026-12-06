@@ -1,5 +1,5 @@
 import domain from './domains/quantum.js';
-import { newSession, applyBackground, nextQuestion, answer, frontier, stateOf, topStyle, match, choiceOf, conjectureTree } from './profile-engine.js';
+import { newSession, applyBackground, nextQuestion, answer, frontier, topStyle, match, choiceOf, conjectureTree } from './profile-engine.js';
 
 const $ = s => document.querySelector(s);
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* no storage */ } } };
