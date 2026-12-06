@@ -5,8 +5,9 @@ import quantum from './decks/double-slit.js';
 import gr from './decks/general-relativity.js';
 import ai from './decks/ai-chatbots.js';
 import boxing from './decks/boxing.js';
+import seasons from './decks/seasons.js';
 
-export const DAILY_DECKS = [quantum, gr, ai, boxing];
+export const DAILY_DECKS = [quantum, gr, ai, boxing, seasons];
 // Every set of every built-in deck, as its own small deck: more variety in the daily questions.
 export const subDecks = d => [{ id: 'a', experiments: d.experiments }, ...(d.sets || [])].map((st, k) => ({
   id: k ? `${d.id}-${st.id}` : d.id, deckId: d.id, setId: st.id || 'a', short: d.short || d.title, theories: d.theories, experiments: st.experiments }));

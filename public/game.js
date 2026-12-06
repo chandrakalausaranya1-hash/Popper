@@ -1,4 +1,6 @@
+import seasons from './decks/seasons.js';
 import quantum from './decks/double-slit.js';
+import { deckArt } from './deck-art.js';
 import ai from './decks/ai-chatbots.js';
 import gr from './decks/general-relativity.js';
 import boxing from './decks/boxing.js';
@@ -7,12 +9,12 @@ import { initDaily } from './daily-ui.js';
 import { initReview } from './review-ui.js';
 import { meetRun, stats as memStats, inDays } from './srs.js';
 import { LEVELS, BET_LEVELS, newRun, exp, betTexts, maxLevel, settle, rescue, candidates, hintCard, tryComeback, interpret, nextRound, calibration, shareLine, matchPlayers, predictionOf, activeDeck, setsOf } from './game-engine.js';
-const BUILTIN = { quantum, gr, ai, boxing };
+const BUILTIN = { seasons, quantum, gr, ai, boxing };
 let DECKS = { ...BUILTIN, ...userDecks() };
 // A deck can have several sets of experiments (same theory cards, new evidence). Runs rotate through them.
 const SETKEY = 'popper-setnext';
 const nextSets = () => { try { return JSON.parse(localStorage.getItem(SETKEY) || '{}'); } catch { return {}; } };
-let deckKey = DECKS[location.hash.slice(1)] ? location.hash.slice(1) : 'quantum';
+let deckKey = DECKS[location.hash.slice(1)] ? location.hash.slice(1) : 'seasons';
 let setIdx = (nextSets()[deckKey] || 0) % setsOf(DECKS[deckKey]).length;
 let deck = activeDeck(DECKS[deckKey], setIdx);
 
@@ -33,6 +35,7 @@ function renderDecks() {
   for (const [k, d] of Object.entries(DECKS)) {
     const b = el('button', 'deckpick' + (k === deckKey ? ' on' : ''));
     b.append(el('small', '', (BUILTIN[k] ? '' : '📥 ') + (d.short || 'Quantum mechanics')), el('b', '', d.title));
+    const art = el('span', 'deckart'); art.innerHTML = deckArt(d); b.append(art);
     if (d.subtitle) b.title = d.subtitle;
     b.onclick = () => selectDeck(k);
     box.append(b);
@@ -55,7 +58,7 @@ function selectDeck(k) {
 const deckUI = initDeckUI({
   getDeck: () => DECKS[deckKey],
   onAdded: k => { DECKS = { ...BUILTIN, ...userDecks() }; if (phase !== 'intro') { phase = 'intro'; $('#daily').hidden = true; $('#play').hidden = true; $('#end').hidden = true; $('#dock').hidden = true; $('#intro').hidden = false; } selectDeck(k); window.scrollTo(0, 0); },
-  onRemoved: k => { DECKS = { ...BUILTIN, ...userDecks() }; if (!DECKS[deckKey]) selectDeck('quantum'); else { renderDecks(); renderMap(); } },
+  onRemoved: k => { DECKS = { ...BUILTIN, ...userDecks() }; if (!DECKS[deckKey]) selectDeck('seasons'); else { renderDecks(); renderMap(); } },
   toast: t => toast(t),
 });
 $('#shareDeckBtn').onclick = () => deckUI.open('share');
