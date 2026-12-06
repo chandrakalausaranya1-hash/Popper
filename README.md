@@ -2,6 +2,12 @@
 
 Most AIs agree with you. Popper pops your ideas.
 
+## Live
+
+- **Play the game:** https://popper-game.vercel.app
+- **Pitch deck:** https://popper-game.vercel.app/pitch.pdf
+- **Short pitch:** https://popper-game.vercel.app/pitch-short.pdf
+
 A critical AI sounding board named after Karl Popper and built on his and David Deutsch's ideas. You bring your own problem (type or speak). Popper first
 finds your baseline (where you start), reframes broad problems, then runs **problem > conjecture > criticism > new problem**
 in the background. Only the creative part is shown: a live tree of thought beside the chat.
